@@ -48,6 +48,10 @@ Raw GRIB files are not redistributed here because of size and licensing. Obtain 
 ```bash
 pip install numpy pandas xarray scipy statsmodels matplotlib cfgrib openpyxl
 
+## Citation
+
+Code archived at Zenodo:https://doi.org/10.5281/zenodo.24670560
+
 ## Contact
 
 Afshin Amiri — corresponding author  
