@@ -47,3 +47,8 @@ Raw GRIB files are not redistributed here because of size and licensing. Obtain 
 
 ```bash
 pip install numpy pandas xarray scipy statsmodels matplotlib cfgrib openpyxl
+
+## Contact
+
+Afshin Amiri — corresponding author  
+afshin2571@gmail.com
