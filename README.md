@@ -1,5 +1,3 @@
-# Elnino-2026
-Analysis code for “Early atmospheric extremes of the developing 2026 El Niño”
 # Early atmospheric extremes of the developing 2026 El Niño
 
 Analysis code supporting the study:
@@ -8,14 +6,18 @@ Early atmospheric extremes of the developing 2026 El Niño
 
 ## Summary
 
-The developing 2026 El Niño produced unusually large global atmospheric anomalies by boreal summer and early autumn. This repository contains the Python workflows used to quantify its global footprint with ERA5 reanalysis and climate indices, compare it with the developing phases of 1982, 1997 and 2015, and separate long-term warming from interannual variability.
+The developing 2026 El Niño produced unusually large global atmospheric anomalies by boreal summer and early autumn. This repository contains the Python workflows used to quantify its global footprint with ERA5 reanalysis and climate indices, compare it with the developing phases of 1982, 1997 and 2015, separate long-term warming from interannual variability, and produce revision analyses (full-record ranks, detrended correlations, lagged Niño regressions).
 
 The analyses address:
 
 - Extreme global-mean 2-m temperature and 500-hPa geopotential height anomalies in JJA and JAS relative to 1991–2020
-- Links between Niño 3.4 and upper-level zonal wind and surface runoff, with a weak global-mean precipitation signal
-- Spatial comparison of 2026 anomaly patterns with previous strong El Niño events
-- Linear detrending to estimate the contribution of long-term warming
+- Ranks of 2026 over the full seasonal series, including comparison with 2023–2024 as a thermal-context benchmark
+- Links between Niño 3.4 and circulation / land-surface variables, including concurrent correlations after linear detrending
+- Grid-cell correlations and Benjamini–Hochberg FDR masking
+- Regional anomalies in canonical El Niño-sensitive domains
+- Comparison with the developing phases of 1982/83, 1997/98 and 2015/16
+- Linear detrending and exploratory regressions of a linear trend plus lagged Niño 3.4
+- Sensitivity to the climatological baseline period
 
 ## Scripts (recommended run order)
 
@@ -23,14 +25,21 @@ The analyses address:
 |------|-------------|
 | 01_monthly_global_statistics.py | Monthly global means, correlations, FDR, OLS |
 | 02_seasonal_global_statistics.py | Seasonal global-mean statistics (AMJ–JAS) |
-| 03_spatial_FDR_seasonal.py | Spatial FDR correction (seasonal) |
-| 04_spatial_FDR_monthly.py | Spatial FDR correction (monthly) |
-| 05_regional_analysis.py | Regional analysis (Niño 3.4, Amazon, Sahel, etc.) |
+| 03_spatial_FDR_seasonal.py | Pixel-wise seasonal correlations vs Niño 3.4 and spatial FDR |
+| 04_spatial_FDR_monthly.py | Pixel-wise monthly correlations vs Niño 3.4 and spatial FDR |
+| 05_regional_analysis.py | Regional analysis (Niño 3.4, Maritime Continent, Amazon, Sahel, southern US, East Asia) |
 | 06_regional_seasonal_anomalies.py | Regional seasonal anomaly time series |
 | 07_historical_strong_events.py | Comparison with 1982, 1997 and 2015 |
 | 08_spatial_pattern_comparison.py | Spatial pattern correlations vs historical events |
 | 09_detrending_global_warming.py | Linear detrending / global-warming contribution |
-| 10_sensitivity_baseline.py | Sensitivity to climatological baseline period |
+| 10_sensitivity_baseline.py | Sensitivity to 1981–2010 vs 1991–2020 baseline |
+| 11_detrended_seasonal_correlations_fdr.py | Seasonal correlations on linearly detrended series + FDR |
+| 12_full_record_rank_with_2023_2024.py | Rank of 2026 in the full seasonal record and comparison with 2023–2024 |
+| 13_lagged_nino34_correlations.py | Lagged correlations between Niño 3.4 and global-mean anomalies |
+| 14_regression_trend_plus_lagged_nino.py | Regression of global anomalies on linear trend + lagged Niño 3.4; ENSO contribution |
+| 15_full_record_rank_2026.py | Simpler full-record rank of 2026 t2m and Z500 |
+
+Scripts 01–10 form the core analysis pipeline. Scripts 11–15 support manuscript revisions and supplementary tables on detrended associations, lag structure and full-record ranking. Script 15 overlaps conceptually with 12; 12 is preferred when 2023–2024 context is needed.
 
 ## Data sources
 
@@ -47,12 +56,3 @@ Raw GRIB files are not redistributed here because of size and licensing. Obtain 
 
 ```bash
 pip install numpy pandas xarray scipy statsmodels matplotlib cfgrib openpyxl
-
-## Citation
-
-Code archived at Zenodo:https://doi.org/10.5281/zenodo.24670560
-
-## Contact
-
-Afshin Amiri — corresponding author  
-afshin2571@gmail.com
